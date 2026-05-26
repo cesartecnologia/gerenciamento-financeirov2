@@ -14,7 +14,7 @@ import {
 import { motion } from 'framer-motion'
 import { formatDateBR, toInputDate } from '../utils/date'
 
-export default function ChartPro() {
+export default function ChartPro({ privacyMode = false }) {
   const { user } = useAuth()
   const [data, setData] = useState([])
 
@@ -87,7 +87,7 @@ export default function ChartPro() {
 
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.28)" />
             <XAxis dataKey="name" tick={{ fill: '#64748b', fontSize: 12 }} axisLine={false} tickLine={false} minTickGap={18} />
-            <YAxis tick={{ fill: '#64748b' }} axisLine={false} tickLine={false} />
+            <YAxis tick={{ fill: '#64748b' }} axisLine={false} tickLine={false} tickFormatter={(value) => privacyMode ? '***' : value} />
             <Tooltip
               contentStyle={{
                 background: 'rgba(255,255,255,0.96)',
@@ -96,7 +96,7 @@ export default function ChartPro() {
                 color: '#0f172a',
                 boxShadow: '0 12px 28px rgba(15,23,42,0.12)',
               }}
-              formatter={(value) => `R$ ${Number(value || 0).toFixed(2)}`}
+              formatter={(value) => privacyMode ? '**********' : `R$ ${Number(value || 0).toFixed(2)}`}
             />
             <Line type="monotone" dataKey="entrada" name="Entradas" stroke="url(#gradEntrada)" strokeWidth={3} dot={{ r: 4, fill: '#00ff95' }} activeDot={{ r: 7 }} />
             <Line type="monotone" dataKey="saida" name="Saídas" stroke="url(#gradSaida)" strokeWidth={3} dot={{ r: 4, fill: '#ff3b3b' }} activeDot={{ r: 7 }} />

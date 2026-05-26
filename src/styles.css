@@ -273,6 +273,19 @@ button { cursor: pointer; }
   transform: translateY(-1px);
   background: rgba(94,92,101,0.8);
 }
+.btn-icon-pill {
+  width: 44px;
+  min-width: 44px;
+  padding: 0;
+}
+.btn-pill-active {
+  background: rgba(217, 43, 67, 0.18);
+  color: #fff;
+  border-color: rgba(217, 43, 67, 0.34);
+}
+.btn-pill-active:hover {
+  background: rgba(217, 43, 67, 0.24);
+}
 
 .btn-red-animated,
 .btn-google-small,
