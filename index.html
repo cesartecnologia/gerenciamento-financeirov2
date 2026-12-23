@@ -1,8 +1,25 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem("gf-theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch {}
+    </script>
+    <style>
+      html {
+        color-scheme: only light;
+        background-color: #f5f7fc;
+      }
+      html[data-theme="dark"] {
+        color-scheme: only dark;
+        background-color: #101522;
+      }
+    </style>
     <title>Gerenciamento Financeiro</title>
   </head>
   <body class="antialiased">
